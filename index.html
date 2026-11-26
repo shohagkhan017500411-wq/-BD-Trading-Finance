@@ -1,61 +1,517 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><title>BD Trading Finance | Demo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b2b">
+<title>BD Trading Finance</title>
 <style>
-:root{--bg:#0c141c;--panel:#131f2a;--line:#263846;--muted:#91a2af;--gold:#e8bd62;--green:#20b985;--red:#ed6571;--white:#edf3f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px Arial,sans-serif;padding-bottom:28px}button,input{font:inherit}button{cursor:pointer}
-.topbar{height:66px;background:#111c26;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:38px;height:38px;border-radius:11px;background:var(--gold);color:#101820;display:grid;place-items:center;font-weight:900;font-size:17px}.brand b{display:block;letter-spacing:1.3px}.brand small{color:var(--gold);font-size:10px;letter-spacing:3px}
-.topright{display:flex;align-items:center;gap:12px}.demo-pill{border:1px solid #2b715b;color:#66d9ae;border-radius:20px;padding:7px 11px;font-size:11px;background:#102b25}.avatar{width:34px;height:34px;border-radius:50%;background:#263746;display:grid;place-items:center}
-.layout{max-width:1500px;margin:auto;padding:16px;display:grid;grid-template-columns:235px minmax(0,1fr) 285px;gap:14px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.side-head,.panel-head{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.side-head b,.panel-head b{font-size:13px}.subtle{color:var(--muted);font-size:11px}
-.market-search{padding:12px}.market-search input{width:100%;background:#0c151e;border:1px solid var(--line);border-radius:8px;padding:10px;color:white;outline:none}.pair-list{padding:0 8px 8px}
-.pair{width:100%;border:1px solid transparent;background:transparent;color:var(--white);display:flex;align-items:center;gap:9px;text-align:left;padding:11px 9px;border-radius:9px;margin:2px 0}.pair:hover,.pair.active{background:#1c2d39;border-color:#46513e}.coin{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#283c49;color:var(--gold);font-weight:bold}.pair-meta{flex:1;min-width:0}.pair-meta b{font-size:12px}.pair-meta small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.pair-price{font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}
-.center{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 13px}.welcome h1{font-size:20px;margin:5px 0}.welcome p{margin:0;color:var(--muted);font-size:12px}
-.account{padding:14px 16px;background:linear-gradient(110deg,#1b3940,#172c3a);border:1px solid #536344;border-radius:12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.account small{color:#b4c3c7}.account strong{display:block;color:var(--gold);font-size:23px;margin-top:5px}.account-tag{font-size:10px;color:#8ee0be;border:1px solid #356c58;padding:6px 8px;border-radius:20px}
-.chart-panel{padding:0}.chart-top{padding:15px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.chart-name{font-size:16px;font-weight:bold}.chart-price{font-size:21px;color:var(--gold);margin-top:5px;font-variant-numeric:tabular-nums}.chart-tools{display:flex;gap:5px;flex-wrap:wrap}.chart-tools button{background:#1b2b37;border:1px solid var(--line);color:#b9c6ce;border-radius:6px;padding:7px 9px;font-size:10px}.chart-tools button.active{color:var(--gold);border-color:#806b3f}
-.chart-wrap{padding:12px 12px 5px}.chart-wrap canvas{display:block;width:100%;height:290px}.chart-foot{padding:0 15px 14px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.stat{padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.stat small{color:var(--muted);font-size:10px}.stat b{display:block;font-size:17px;margin-top:7px}
-.trade-panel{padding-bottom:14px}.trade-panel .panel-head{margin-bottom:4px}.field{padding:10px 14px 0}.field label{display:flex;justify-content:space-between;color:#aab8c1;font-size:11px;margin-bottom:7px}.field input{width:100%;padding:12px;background:#0b151e;color:white;border:1px solid #344653;border-radius:8px;outline:none}.quick{display:flex;gap:6px;margin-top:7px}.quick button{flex:1;background:#1b2b37;color:#aebbc4;border:1px solid var(--line);border-radius:6px;padding:6px 0;font-size:10px}
-.direction{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px}.direction button{border:0;border-radius:9px;padding:13px 5px;color:white;font-weight:bold}.up{background:#168b68}.down{background:#bd4c5b}.direction small{display:block;font-size:10px;font-weight:normal;margin-top:5px;opacity:.85}.notice{margin:0 14px;background:#202b32;border-radius:8px;padding:10px;color:#aab7bf;font-size:10px;line-height:1.5}
-.positions{margin-top:13px}.position{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-top:1px solid var(--line);font-size:11px}.position b{font-size:12px}.close-btn{background:#263845;color:#e5c47d;border:1px solid #5a513b;border-radius:6px;padding:7px 9px;font-size:10px}.empty{padding:18px;text-align:center;color:var(--muted);font-size:11px}
-.history{margin-top:13px}.history-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;padding:11px 14px;border-top:1px solid var(--line);font-size:10px;color:#c3cdd3}.history-row span:last-child{text-align:right}.positive{color:#65d7a9}.negative{color:#f07b83}
-.disclaimer{max-width:1500px;margin:0 auto;padding:8px 17px;color:#7f919d;font-size:10px;line-height:1.6;text-align:center}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#203a35;color:#e9fff7;border:1px solid #39735d;padding:11px 16px;border-radius:8px;display:none;z-index:10;font-size:12px}
-@media(max-width:1050px){.layout{grid-template-columns:205px minmax(0,1fr)}.rightcol{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}.trade-panel{grid-row:span 2}.positions,.history{margin-top:0}}
-@media(max-width:700px){.topbar{height:58px;padding:0 12px}.brand b{font-size:12px}.layout{display:flex;flex-direction:column;padding:10px;gap:10px}.center,.leftcol,.rightcol{width:100%}.leftcol{order:2}.center{order:1}.rightcol{order:3;display:flex;flex-direction:column}.welcome h1{font-size:18px}.account strong{font-size:20px}.chart-wrap canvas{height:220px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:14px}.pair-list{display:grid;grid-template-columns:1fr 1fr}.pair{padding:8px 5px;gap:6px}.pair-price{font-size:10px}.coin{width:27px;height:27px;font-size:10px}.chart-top{align-items:flex-start}.chart-tools{max-width:135px;justify-content:flex-end}.chart-tools button{padding:6px 7px}.demo-pill{font-size:9px;padding:6px 8px}}
-</style></head>
+:root{
+--bg:#171b2b;--panel:#252c3d;--line:#394153;
+--muted:#9aa4b5;--green:#08ad68;--red:#e34d40;
+--white:#f4f6fb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+font:14px Arial,sans-serif;padding-bottom:75px}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+.top{
+height:58px;background:#202638;display:flex;
+align-items:center;justify-content:space-between;
+padding:0 12px;position:sticky;top:0;z-index:5
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:bold}
+.logo{background:#08ad68;padding:9px;border-radius:8px}
+.demo{background:#163f35;color:#65e2b0;padding:8px;border-radius:7px}
+.wrap{max-width:1100px;margin:auto;padding:10px;
+display:grid;grid-template-columns:1fr 320px;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);
+border-radius:11px;overflow:hidden}
+.marketbar{display:flex;justify-content:space-between;
+padding:13px;background:#242c3e}
+select{background:transparent;color:white;border:0;font-weight:bold}
+option{background:#252c3d}
+.price{color:#54d8a2;font-weight:bold}
+.charthead{padding:10px;display:flex;justify-content:space-between;
+align-items:center;font-size:11px}
+.periods{display:flex;gap:5px}
+.periods button{background:#31394b;border:0;padding:6px;
+border-radius:5px;color:white}
+.periods button.active{background:#126b53}
+.canvaswrap{height:340px;background:#1c2030}
+canvas{width:100%;height:100%;display:block}
+.note{padding:8px;color:#9aa4b5;font-size:10px}
+.tradehead,.historyhead{padding:14px;border-bottom:1px solid var(--line);
+display:flex;justify-content:space-between;font-weight:bold}
+.tag{color:#68dfad;font-size:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+.field label{display:block;color:#aeb7c5;font-size:11px;margin-bottom:7px}
+.control{height:45px;border:1px solid #596174;border-radius:7px;
+display:flex;align-items:center;padding:0 8px;gap:5px}
+.control input{width:100%;min-width:0;background:transparent;
+border:0;color:white;outline:none}
+.control button{border:0;border-radius:50%;width:27px;height:27px;
+background:#41495b}
+.presets{display:flex;gap:6px;padding:0 12px}
+.presets button{background:#343d50;border:0;border-radius:5px;
+padding:6px 9px;color:white;font-size:10px}
+.payout{display:flex;justify-content:space-between;padding:13px;
+color:#aeb7c5}
+.payout b{color:white}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+.actions button{height:54px;border:0;border-radius:8px;
+font-weight:bold;font-size:17px}
+.buy{background:var(--green)}
+.sell{background:var(--red)}
+.warning{margin:0 12px 12px;padding:10px;background:#30394b;
+border-radius:7px;color:#bdc7d4;font-size:10px;line-height:1.5}
+.account{padding:14px;background:linear-gradient(120deg,#173e39,#26384b);
+border:1px solid #356958;border-radius:11px}
+.account small{color:#b5c9c5}
+.account strong{display:block;font-size:24px;margin-top:7px}
+.right{display:flex;flex-direction:column;gap:12px}
+.historyrow{display:flex;justify-content:space-between;padding:12px;
+border-bottom:1px solid #343d50;font-size:11px;gap:8px}
+.muted{color:var(--muted);font-size:10px;margin-top:4px}
+.empty{text-align:center;padding:18px;color:var(--muted)}
+.close,.reset{background:#39465a;border:0;border-radius:5px;
+padding:7px;font-size:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:65px;
+background:#202638;border-top:1px solid #3b4354;
+display:flex;justify-content:space-around;align-items:center;z-index:8}
+.navitem{background:none;border:0;color:#a8b1c0;font-size:10px;
+display:flex;flex-direction:column;align-items:center;gap:4px}
+.navitem b{font-size:20px}
+.navitem.active{color:white}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+background:#164c3b;padding:11px;border-radius:8px;
+display:none;z-index:20;font-size:12px}
+@media(max-width:760px){
+.wrap{display:flex;flex-direction:column;padding:8px}
+.right{display:contents}
+.account{order:0}
+.chartbox{order:1}
+.tradebox{order:2}
+.historybox{order:3}
+.canvaswrap{height:340px}
+}
+</style>
+</head>
 <body>
-<header class="topbar"><div class="brand"><div class="logo">BD</div><div><b>BD TRADING</b><small>FINANCE</small></div></div><div class="topright"><span class="demo-pill">● VIRTUAL DEMO</span><div class="avatar">👤</div></div></header>
-<main class="layout">
-<aside class="panel leftcol"><div class="side-head"><b>MARKET WATCH</b><span class="subtle">DEMO</span></div><div class="market-search"><input id="searchPair" placeholder="Search market..." oninput="renderPairs()"></div><div class="pair-list" id="pairs"></div></aside>
-<section class="center"><div class="welcome"><div><span class="subtle">WELCOME TO BD FINANCE</span><h1>Demo Trading Terminal</h1><p>Explore market movements and practise with virtual funds.</p></div></div>
-<section class="account"><div><small>VIRTUAL ACCOUNT BALANCE</small><strong id="balance">$10,000.00</strong></div><span class="account-tag">PRACTICE ACCOUNT</span></section>
-<section class="panel chart-panel"><div class="chart-top"><div><div class="chart-name" id="chartPair">EUR/USD</div><div class="chart-price" id="currentPrice">1.08500</div></div><div class="chart-tools"><button class="active">1m</button><button>5m</button><button>15m</button><button>1h</button></div></div><div class="chart-wrap"><canvas id="priceChart"></canvas></div><div class="chart-foot"><span>Illustrative simulated price</span><span>Not live market data</span></div></section>
-<div class="stats"><div class="stat"><small>OPEN PRACTICE POSITIONS</small><b id="openCount">0</b></div><div class="stat"><small>COMPLETED PRACTICE</small><b id="closedCount">0</b></div><div class="stat"><small>SIMULATED P/L</small><b id="profit">$0.00</b></div></div></section>
-<aside class="rightcol"><section class="panel trade-panel"><div class="panel-head"><b>PLACE A PRACTICE TRADE</b><span class="subtle">VIRTUAL ONLY</span></div><div class="field"><label>Selected market <b id="selectedPair" style="color:var(--gold)">EUR/USD</b></label></div><div class="field"><label for="tradeAmount">Virtual amount <span>USD</span></label><input id="tradeAmount" type="number" value="100" min="1" max="10000"><div class="quick"><button onclick="setAmount(25)">$25</button><button onclick="setAmount(50)">$50</button><button onclick="setAmount(100)">$100</button><button onclick="setAmount(250)">$250</button></div></div><div class="direction"><button class="up" onclick="trade('BUY')">▲ BUY / UP<small>Practice price direction</small></button><button class="down" onclick="trade('SELL')">▼ SELL / DOWN<small>Practice price direction</small></button></div><p class="notice">শুধু শেখার জন্য কাল্পনিক লেনদেন। এখানে কোনো বাস্তব অর্থ, জমা, উত্তোলন বা প্রকৃত অর্ডার নেই।</p></section>
-<section class="panel positions"><div class="panel-head"><b>OPEN POSITIONS</b><span class="subtle" id="positionLabel">0 ACTIVE</span></div><div id="positionList" class="empty">No open practice positions.</div></section>
-<section class="panel history"><div class="panel-head"><b>RECENT ACTIVITY</b><button class="close-btn" onclick="resetDemo()">Reset demo</button></div><div id="historyList" class="empty">No activity yet.</div></section></aside>
+
+<header class="top">
+<div class="brand"><span class="logo">BD</span> BD TRADING FINANCE</div>
+<div style="display:flex;gap:8px;align-items:center">
+<span class="demo">● DEMO</span>
+<b id="topBalance">$10,000.00</b>
+</div>
+</header>
+
+<div class="wrap">
+
+<main style="display:contents">
+
+<section class="account">
+<small>VIRTUAL ACCOUNT BALANCE</small>
+<strong id="balance">$10,000.00</strong>
+</section>
+
+<section class="panel chartbox">
+<div class="marketbar">
+<select id="pair" onchange="changePair()">
+<option>EUR/USD</option>
+<option>AUD/JPY</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>USD/CHF</option>
+<option>EUR/GBP</option>
+<option>AUD/USD</option>
+</select>
+<span class="price" id="price">1.08452</span>
+</div>
+<div class="charthead">
+<span>● SIMULATED MARKET</span>
+<div class="periods">
+<button class="active" onclick="period(this)">1m</button>
+<button onclick="period(this)">5m</button>
+<button onclick="period(this)">15m</button>
+<button onclick="period(this)">1h</button>
+</div>
+</div>
+<div class="canvaswrap">
+<canvas id="chart"></canvas>
+</div>
+<div class="note">কাল্পনিক মূল্য • ক্যান্ডেলস্টিক চার্ট • লাইভ মার্কেট নয়</div>
+</section>
+
+<section class="panel tradebox">
+<div class="tradehead">
+<span>TRADE PANEL</span>
+<span class="tag">VIRTUAL ONLY</span>
+</div>
+
+<div class="fields">
+<div class="field">
+<label>Timer</label>
+<div class="control">
+<input id="duration" value="00:01:00" readonly>
+<button onclick="cycleTime()">↻</button>
+</div>
+</div>
+<div class="field">
+<label>Investment ($)</label>
+<div class="control">
+<button onclick="changeAmount(-10)">−</button>
+<input id="amount" type="number" value="10" min="1" max="10000">
+<button onclick="changeAmount(10)">+</button>
+</div>
+</div>
+</div>
+
+<div class="presets">
+<button onclick="setTime(60)">1 min</button>
+<button onclick="setTime(180)">3 min</button>
+<button onclick="setTime(300)">5 min</button>
+<button onclick="setTime(600)">10 min</button>
+</div>
+
+<div class="payout">
+<span>Illustrative return</span>
+<b id="return">$18.60</b>
+</div>
+
+<div class="actions">
+<button class="buy" onclick="openTrade('BUY')">BUY ↑</button>
+<button class="sell" onclick="openTrade('SELL')">SELL ↓</button>
+</div>
+
+<p class="warning">
+শুধু ভার্চুয়াল অনুশীলনের জন্য। কোনো বাস্তব টাকা,
+ডিপোজিট, উত্তোলন বা বাস্তব ট্রেড নেই।
+</p>
+</section>
+
+<section class="panel historybox">
+<div class="historyhead">
+<span>OPEN POSITIONS</span>
+<span id="openCount">0</span>
+</div>
+<div id="openList" class="empty">কোনো খোলা ডেমো ট্রেড নেই</div>
+</section>
+
+<section class="panel historybox">
+<div class="historyhead">
+<span>TRADE HISTORY</span>
+<button class="reset" onclick="resetDemo()">Reset demo</button>
+</div>
+<div id="history" class="empty">এখনো কোনো ট্রেড নেই</div>
+</section>
+
 </main>
-<div class="disclaimer">BD Trading Finance is an educational simulation only. Prices are randomly generated examples, not financial data or investment advice. No real-money trading or deposits are supported.</div><div class="toast" id="toast"></div>
+</div>
+
+<nav class="bottom">
+<button class="navitem active" onclick="nav('Home')"><b>⌂</b>Home</button>
+<button class="navitem" onclick="nav('Markets')"><b>▥</b>Markets</button>
+<button class="navitem" onclick="nav('Profile')"><b>♙</b>Profile</button>
+<button class="navitem" onclick="nav('History')"><b>◷</b>History</button>
+<button class="navitem" onclick="nav('Help')"><b>?</b>Help</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
 <script>
-const initialBalance=10000;let balance=initialBalance,selected="EUR/USD",profit=0,closedCount=0,openTrades=[],history=[];
-const pairs=[{name:"EUR/USD",price:1.08500,icon:"€",desc:"Euro / US Dollar"},{name:"GBP/USD",price:1.26500,icon:"£",desc:"British Pound / US Dollar"},{name:"USD/JPY",price:150.200,icon:"¥",desc:"US Dollar / Japanese Yen"},{name:"AUD/USD",price:.65400,icon:"A$",desc:"Australian Dollar / US Dollar"},{name:"USD/CHF",price:.88200,icon:"$",desc:"US Dollar / Swiss Franc"},{name:"EUR/GBP",price:.85600,icon:"€",desc:"Euro / British Pound"},{name:"USD/CAD",price:1.36500,icon:"C$",desc:"US Dollar / Canadian Dollar"}];
-let prices=pairs.map(p=>p.price),chartValues=Array.from({length:50},()=>pairs[0].price+(Math.random()-.5)*.002);
-function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function toast(s){const el=document.getElementById("toast");el.textContent=s;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2200)}
-function renderPairs(){const q=document.getElementById("searchPair").value.toLowerCase();document.getElementById("pairs").innerHTML=pairs.map((p,i)=>({p,i})).filter(x=>(x.p.name+" "+x.p.desc).toLowerCase().includes(q)).map(({p})=>'<button class="pair '+(selected===p.name?'active':'')+'" onclick="selectPair(\''+p.name+'\')"><span class="coin">'+p.icon+'</span><span class="pair-meta"><b>'+p.name+'</b><small>'+p.desc+'</small></span><span class="pair-price">'+prices[pairs.indexOf(p)].toFixed(5)+'</span></button>').join("")}
-function selectPair(name){selected=name;const i=pairs.findIndex(p=>p.name===name);chartValues=Array.from({length:50},()=>prices[i]+(Math.random()-.5)*prices[i]*.001);document.getElementById("selectedPair").textContent=name;document.getElementById("chartPair").textContent=name;renderPairs();updatePrice();drawChart()}
-function updatePrice(){const i=pairs.findIndex(p=>p.name===selected);document.getElementById("currentPrice").textContent=prices[i].toFixed(5)}
-function drawChart(){const c=document.getElementById("priceChart"),r=c.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;c.width=r.width*d;c.height=290*d;const x=c.getContext("2d");x.scale(d,d);const w=r.width,h=290,min=Math.min(...chartValues),max=Math.max(...chartValues),range=max-min||.001;x.strokeStyle="#263846";x.lineWidth=1;for(let k=1;k<5;k++){let y=k*h/5;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}const pts=chartValues.map((v,i)=>({x:i*w/(chartValues.length-1),y:h-15-(v-min)/range*(h-30)}));x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.strokeStyle="#e8bd62";x.lineWidth=2;x.stroke();x.lineTo(w,h);x.lineTo(0,h);x.closePath();const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(232,189,98,.18)");g.addColorStop(1,"rgba(232,189,98,0)");x.fillStyle=g;x.fill();const last=pts[pts.length-1];x.beginPath();x.arc(last.x,last.y,3,0,Math.PI*2);x.fillStyle="#f5d88e";x.fill()}
-function setAmount(n){document.getElementById("tradeAmount").value=n}
-function trade(type){const amount=Number(document.getElementById("tradeAmount").value);if(!Number.isFinite(amount)||amount<1||amount>10000){toast("Enter a virtual amount from $1 to $10,000");return}if(amount>balance){toast("Not enough virtual demo balance");return}const i=pairs.findIndex(p=>p.name===selected),item={id:Date.now()+Math.random(),pair:selected,type:type,amount:amount,entry:prices[i],time:new Date().toLocaleTimeString()};balance-=amount;openTrades.unshift(item);history.unshift({text:type+" practice position opened",pair:selected,amount:amount,time:item.time,result:null});renderAll();toast("Practice position opened — virtual only")}
-function closeTrade(id){const index=openTrades.findIndex(t=>t.id===id);if(index<0)return;const t=openTrades[index],i=pairs.findIndex(p=>p.name===t.pair),exit=prices[i],move=(exit-t.entry)/t.entry,pnl=t.amount*move*(t.type==="BUY"?1:-1);balance+=t.amount+pnl;profit+=pnl;closedCount++;openTrades.splice(index,1);history.unshift({text:t.type+" position completed",pair:t.pair,amount:t.amount,time:new Date().toLocaleTimeString(),result:pnl});renderAll();toast("Demo position completed: "+(pnl>=0?"+":"")+money(pnl))}
-function renderPositions(){document.getElementById("positionLabel").textContent=openTrades.length+" ACTIVE";document.getElementById("positionList").innerHTML=openTrades.length?openTrades.map(t=>'<div class="position"><div><b>'+t.pair+' · '+t.type+'</b><div class="subtle" style="margin-top:4px">Virtual '+money(t.amount)+' · Entry '+t.entry.toFixed(5)+'</div></div><button class="close-btn" onclick="closeTrade('+t.id+')">Close demo</button></div>').join(""):'<div class="empty">No open practice positions.</div>'}
-function renderHistory(){document.getElementById("historyList").innerHTML=history.length?history.slice(0,8).map(h=>'<div class="history-row"><span>'+h.pair+'<br><small class="subtle">'+h.time+'</small></span><span>'+h.text+'</span><span class="'+(h.result==null?'':h.result>=0?'positive':'negative')+'">'+(h.result==null?money(h.amount):(h.result>=0?"+":"")+money(h.result))+'</span></div>').join(""):'<div class="empty">No activity yet.</div>'}
-function renderAll(){document.getElementById("balance").textContent=money(balance);document.getElementById("openCount").textContent=openTrades.length;document.getElementById("closedCount").textContent=closedCount;document.getElementById("profit").textContent=(profit>=0?"+":"")+money(profit);document.getElementById("profit").className=profit>=0?"positive":"negative";renderPositions();renderHistory()}
-function resetDemo(){if(!confirm("Reset the virtual demo account and clear all practice activity?"))return;balance=initialBalance;profit=0;closedCount=0;openTrades=[];history=[];renderAll();toast("Virtual demo account reset")}
-function simulate(){pairs.forEach((p,i)=>{prices[i]+=(Math.random()-.5)*p.price*.00012;if(p.name===selected){chartValues.push(prices[i]);if(chartValues.length>50)chartValues.shift()}});renderPairs();updatePrice();drawChart()}
-window.addEventListener("resize",drawChart);renderPairs();renderAll();updatePrice();drawChart();setInterval(simulate,1800);
-</script></body></html>
+const startBalance=10000;
+let balance=startBalance;
+let seconds=60;
+let selected='EUR/USD';
+let positions=[];
+let history=[];
+
+const initial={
+'EUR/USD':1.08452,
+'AUD/JPY':104.201,
+'GBP/USD':1.26520,
+'USD/JPY':150.250,
+'USD/CHF':0.88210,
+'EUR/GBP':0.85620,
+'AUD/USD':0.65410
+};
+
+let candles=[];
+
+function fmt(n){
+return '$'+n.toLocaleString('en-US',{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+}
+
+function notify(s){
+const t=document.getElementById('toast');
+t.textContent=s;
+t.style.display='block';
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>t.style.display='none',2200);
+}
+
+function updateBalance(){
+document.getElementById('balance').textContent=fmt(balance);
+document.getElementById('topBalance').textContent=fmt(balance);
+}
+
+function changeAmount(n){
+const el=document.getElementById('amount');
+el.value=Math.max(1,Math.min(10000,(Number(el.value)||1)+n));
+updateReturn();
+}
+
+function updateReturn(){
+let n=Number(document.getElementById('amount').value)||0;
+document.getElementById('return').textContent=fmt(n*1.86);
+}
+
+function setTime(n){
+seconds=n;
+document.getElementById('duration').value=
+'00:'+String(Math.floor(n/60)).padStart(2,'0')+
+':'+String(n%60).padStart(2,'0');
+}
+
+function cycleTime(){
+setTime(seconds===60?180:seconds===180?300:seconds===300?600:60);
+}
+
+function period(el){
+document.querySelectorAll('.periods button')
+.forEach(b=>b.classList.remove('active'));
+el.classList.add('active');
+}
+
+function makeCandles(base){
+let a=[],v=base;
+for(let i=0;i<42;i++){
+let o=v;
+let c=o+(Math.random()-.48)*base*.0008;
+let h=Math.max(o,c)+Math.random()*base*.00035;
+let l=Math.min(o,c)-Math.random()*base*.00035;
+a.push({o,c,h,l});
+v=c;
+}
+return a;
+}
+
+function changePair(){
+selected=document.getElementById('pair').value;
+candles=makeCandles(initial[selected]);
+document.getElementById('price').textContent=initial[selected].toFixed(5);
+draw();
+}
+
+function draw(){
+const canvas=document.getElementById('chart');
+const box=canvas.getBoundingClientRect();
+const d=window.devicePixelRatio||1;
+const w=box.width,h=box.height;
+if(!w||!h)return;
+
+canvas.width=w*d;
+canvas.height=h*d;
+const ctx=canvas.getContext('2d');
+ctx.scale(d,d);
+ctx.fillStyle='#1c2030';
+ctx.fillRect(0,0,w,h);
+
+ctx.strokeStyle='#34394a';
+for(let i=1;i<6;i++){
+let y=i*h/6;
+ctx.beginPath();
+ctx.moveTo(0,y);
+ctx.lineTo(w,y);
+ctx.stroke();
+}
+
+let min=Math.min(...candles.map(c=>c.l));
+let max=Math.max(...candles.map(c=>c.h));
+let range=max-min||.001;
+const y=v=>h-15-(v-min)/range*(h-30);
+const step=w/candles.length;
+const cw=Math.max(3,step*.55);
+
+candles.forEach((c,i)=>{
+let x=i*step+step/2;
+let up=c.c>=c.o;
+let col=up?'#0eaa68':'#e45449';
+
+ctx.strokeStyle=col;
+ctx.lineWidth=1.4;
+ctx.beginPath();
+ctx.moveTo(x,y(c.h));
+ctx.lineTo(x,y(c.l));
+ctx.stroke();
+
+ctx.fillStyle=col;
+let top=y(Math.max(c.o,c.c));
+let bottom=y(Math.min(c.o,c.c));
+ctx.fillRect(x-cw/2,top,cw,Math.max(2,bottom-top));
+});
+
+let last=candles[candles.length-1];
+let py=y(last.c);
+ctx.setLineDash([5,5]);
+ctx.strokeStyle='#d1d8e4';
+ctx.beginPath();
+ctx.moveTo(0,py);
+ctx.lineTo(w,py);
+ctx.stroke();
+ctx.setLineDash([]);
+}
+
+function openTrade(type){
+const n=Number(document.getElementById('amount').value);
+
+if(!Number.isFinite(n)||n<1||n>10000){
+notify('ভার্চুয়াল পরিমাণ $1 থেকে $10,000 দিন');
+return;
+}
+if(n>balance){
+notify('ভার্চুয়াল ব্যালেন্স যথেষ্ট নয়');
+return;
+}
+
+const entry=candles[candles.length-1].c;
+balance-=n;
+
+const t={
+id:Date.now()+Math.random(),
+pair:selected,
+type,
+amount:n,
+entry,
+time:new Date().toLocaleTimeString()
+};
+
+positions.unshift(t);
+history.unshift({
+pair:selected,type,amount:n,
+status:'OPEN',time:t.time,pnl:null
+});
+
+updateBalance();
+render();
+notify(type+' ডেমো পজিশন খোলা হয়েছে');
+}
+
+function render(){
+document.getElementById('openCount').textContent=positions.length;
+
+document.getElementById('openList').innerHTML=
+positions.length?positions.map(p=>`
+<div class="historyrow">
+<div>
+<b>${p.pair} ${p.type}</b>
+<div class="muted">${fmt(p.amount)} · ${p.time}</div>
+</div>
+<button class="close" onclick="closeTrade(${p.id})">Close demo</button>
+</div>`).join(''):
+'<div class="empty">কোনো খোলা ডেমো ট্রেড নেই</div>';
+
+document.getElementById('history').innerHTML=
+history.length?history.slice(0,12).map(h=>`
+<div class="historyrow">
+<div>
+<b>${h.pair} · ${h.type}</b>
+<div class="muted">${h.time} · ${h.status}</div>
+</div>
+<div style="text-align:right">
+${fmt(h.amount)}
+${h.pnl===null?'':`<div>${h.pnl>=0?'+':''}${fmt(h.pnl)}</div>`}
+</div>
+</div>`).join(''):
+'<div class="empty">এখনো কোনো ট্রেড নেই</div>';
+}
+
+function closeTrade(id){
+let i=positions.findIndex(p=>p.id===id);
+if(i<0)return;
+
+let p=positions.splice(i,1)[0];
+let now=candles[candles.length-1].c;
+let move=(now-p.entry)/p.entry;
+let pnl=p.amount*move*(p.type==='BUY'?1:-1);
+
+balance+=p.amount+pnl;
+
+let h=history.find(x=>x.time===p.time&&x.status==='OPEN');
+if(h){
+h.status='CLOSED';
+h.pnl=pnl;
+}
+
+updateBalance();
+render();
+notify('ডেমো ফলাফল: '+(pnl>=0?'+':'')+fmt(pnl));
+}
+
+function resetDemo(){
+if(!confirm('ডেমো অ্যাকাউন্ট রিসেট করবেন?'))return;
+balance=startBalance;
+positions=[];
+history=[];
+updateBalance();
+render();
+notify('ডেমো অ্যাকাউন্ট রিসেট হয়েছে');
+}
+
+function nav(s){
+if(s==='History'){
+document.querySelectorAll('.historybox')[1]
+.scrollIntoView({behavior:'smooth'});
+}else if(s==='Markets'){
+document.querySelector('.chartbox')
+.scrollIntoView({behavior:'smooth'});
+}else if(s==='Profile'){
+notify('এটি ডেমো প্রোফাইল');
+}else if(s==='Help'){
+notify('এটি ভার্চুয়াল অনুশীলনের প্ল্যাটফর্ম');
+}else{
+window.scrollTo({top:0,behavior:'smooth'});
+}
+}
+
+function tick(){
+let last=candles[candles.length-1];
+let delta=(Math.random()-.49)*initial[selected]*.00035;
+let close=last.c+delta;
+
+last.c=close;
+last.h=Math.max(last.h,close);
+last.l=Math.min(last.l,close);
+
+if(Math.random()>.72){
+let o=close;
+let c=o+(Math.random()-.5)*initial[selected]*.00045;
+candles.push({
+o,c,h:Math.max(o,c),l:Math.min(o,c)
+});
+if(candles.length>42)candles.shift();
+}
+
+document.getElementById('price').textContent=close.toFixed(5);
+draw();
+}
+
+window.addEventListener('resize',draw);
+document.getElementById('amount').addEventListener('input',updateReturn);
+
+candles=makeCandles(initial[selected]);
+updateBalance();
+updateReturn();
+render();
+draw();
+setInterval(tick,1100);
+</script>
+</body>
+</html>
