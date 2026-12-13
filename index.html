@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,13 +20,19 @@ font:14px Arial,sans-serif;padding-bottom:75px
 button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .top{
-height:58px;background:#202638;display:flex;
+height:62px;background:#202638;display:flex;
 align-items:center;justify-content:space-between;
-padding:0 12px;position:sticky;top:0;z-index:5
+padding:0 12px;position:sticky;top:0;z-index:5;
+gap:8px
 }
-.brand{display:flex;align-items:center;gap:9px;font-weight:bold}
+.brand{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:13px}
 .logo{background:#08ad68;padding:9px;border-radius:8px}
-.demo{background:#163f35;color:#65e2b0;padding:8px;border-radius:7px}
+.demo{
+background:#163f35;color:#65e2b0;padding:9px;
+border:1px solid #286b56;border-radius:8px;
+display:flex;align-items:center;gap:7px;font-size:11px
+}
+.demo b{font-size:13px}
 .wrap{
 max-width:1100px;margin:auto;padding:10px;
 display:flex;flex-direction:column;gap:12px
@@ -76,7 +82,7 @@ border:0;color:white;outline:none
 border:0;border-radius:50%;width:27px;height:27px;
 background:#41495b
 }
-.presets{display:flex;gap:6px;padding:0 12px}
+.presets{display:flex;gap:6px;padding:0 12px;flex-wrap:wrap}
 .presets button{
 background:#343d50;border:0;border-radius:5px;
 padding:6px 9px;color:white;font-size:10px
@@ -127,31 +133,95 @@ display:flex;flex-direction:column;align-items:center;gap:4px
 .toast{
 position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
 background:#164c3b;padding:11px;border-radius:8px;
-display:none;z-index:20;font-size:12px
+display:none;z-index:40;font-size:12px;
+max-width:90%;text-align:center
 }
 .page-title{padding:14px;font-size:16px;font-weight:bold}
 .hidden{display:none!important}
+
+/* Account menu */
+.account-menu{
+position:fixed;top:68px;right:10px;
+width:min(270px,calc(100% - 20px));
+background:#252c3d;border:1px solid #465166;
+border-radius:12px;padding:13px;z-index:30;
+box-shadow:0 8px 25px #0009
+}
+.account-menu-title{
+font-size:13px;font-weight:bold;padding:5px 3px 9px
+}
+.account-option{
+width:100%;padding:13px;margin-top:8px;
+background:#30394b;border:1px solid #465166;
+border-radius:9px;color:white;text-align:left;
+}
+.account-option.selected{border:1px solid #08ad68;background:#193b36}
+.account-option strong{display:inline-block;margin-top:7px;font-size:19px}
+.account-option small{color:#aeb7c5;line-height:1.7}
+.account-option .check{float:right;color:#65e2b0}
+.menu-note{
+color:#9aa4b5;font-size:10px;line-height:1.5;
+padding:10px 3px 2px
+}
 @media(max-width:760px){
 .wrap{padding:8px}
 .canvaswrap{height:340px}
+.brand{font-size:11px}
+.demo{padding:8px 6px;gap:5px}
+.demo b{font-size:11px}
 }
 </style>
 </head>
 <body>
 
 <header class="top">
-<div class="brand"><span class="logo">BD</span> BD TRADING FINANCE</div>
-<div style="display:flex;gap:8px;align-items:center">
-<span class="demo">● DEMO</span>
-<b id="topBalance">$10,000.00</b>
+<div class="brand">
+<span class="logo">BD</span>
+<span>BD TRADING FINANCE</span>
 </div>
+
+<button class="demo" onclick="toggleAccount()">
+<span id="accountLabel">DEMO</span>
+<b id="topBalance">$10,000.00</b>
+<span>▼</span>
+</button>
 </header>
+
+<!-- Account selector -->
+<div id="accountMenu" class="account-menu hidden">
+<div class="account-menu-title">SELECT ACCOUNT</div>
+
+<button id="demoOption" class="account-option selected"
+onclick="selectAccount('DEMO')">
+<span>DEMO ACCOUNT</span>
+<span class="check" id="demoCheck">✓</span>
+<br>
+<strong id="demoMenuBalance">$10,000.00</strong>
+<br>
+<small>Virtual balance · Practice trading</small>
+</button>
+
+<button id="liveOption" class="account-option"
+onclick="selectAccount('LIVE')">
+<span>LIVE ACCOUNT</span>
+<span class="check hidden" id="liveCheck">✓</span>
+<br>
+<strong>$0.00</strong>
+<br>
+<small>Display only · Real trading disabled</small>
+</button>
+
+<div class="menu-note">
+Demo account is for virtual practice only.
+Live account is a visual preview. No real deposits or trades.
+</div>
+</div>
 
 <div class="wrap">
 
 <div id="marketsPage">
 <section class="account">
-<small>VIRTUAL ACCOUNT BALANCE</small>
+<small id="accountBalanceLabel">VIRTUAL ACCOUNT BALANCE</small>
 <strong id="balance">$10,000.00</strong>
 </section>
 
@@ -168,6 +238,7 @@ display:none;z-index:20;font-size:12px
 </select>
 <span class="price" id="price">1.08452</span>
 </div>
+
 <div class="charthead">
 <span>● SIMULATED MARKET</span>
 <div class="periods">
@@ -177,10 +248,11 @@ display:none;z-index:20;font-size:12px
 <button onclick="period(this)">1h</button>
 </div>
 </div>
+
 <div class="canvaswrap">
 <canvas id="chart"></canvas>
 </div>
-<div class="note">কাল্পনিক মূল্য • ক্যান্ডেলস্টিক চার্ট • লাইভ মার্কেট নয়</div>
+<div class="note">Simulated prices · Candlestick chart · Not live market data</div>
 </section>
 
 <section class="panel tradebox">
@@ -197,6 +269,7 @@ display:none;z-index:20;font-size:12px
 <button onclick="cycleTime()">↻</button>
 </div>
 </div>
+
 <div class="field">
 <label>Investment ($)</label>
 <div class="control">
@@ -225,12 +298,12 @@ display:none;z-index:20;font-size:12px
 </div>
 
 <p class="warning">
-শুধু ভার্চুয়াল অনুশীলনের জন্য। কোনো বাস্তব টাকা,
-ডিপোজিট, উত্তোলন বা বাস্তব ট্রেড নেই।
+Virtual practice only. No real money, deposits, withdrawals or real trades.
 </p>
 </section>
 </div>
 
+<!-- Separate history page -->
 <div id="historyPage" class="hidden">
 <div class="page-title">TRADE HISTORY</div>
 <section class="panel">
@@ -238,7 +311,7 @@ display:none;z-index:20;font-size:12px
 <span>DEMO TRADES</span>
 <button class="reset" onclick="resetDemo()">Reset demo</button>
 </div>
-<div id="history" class="empty">এখনো কোনো ট্রেড নেই</div>
+<div id="history" class="empty">No trades yet</div>
 </section>
 </div>
 
@@ -260,6 +333,7 @@ let seconds=60;
 let selected='EUR/USD';
 let positions=[];
 let history=[];
+let currentAccount='DEMO';
 
 const initial={
 'EUR/USD':1.08452,
@@ -280,6 +354,35 @@ maximumFractionDigits:2
 });
 }
 
+function toggleAccount(){
+document.getElementById('accountMenu')
+.classList.toggle('hidden');
+}
+
+function selectAccount(type){
+currentAccount=type;
+
+document.getElementById('accountMenu').classList.add('hidden');
+document.getElementById('accountLabel').textContent=type;
+
+document.getElementById('demoOption').classList.toggle('selected',type==='DEMO');
+document.getElementById('liveOption').classList.toggle('selected',type==='LIVE');
+document.getElementById('demoCheck').classList.toggle('hidden',type!=='DEMO');
+document.getElementById('liveCheck').classList.toggle('hidden',type!=='LIVE');
+
+if(type==='DEMO'){
+document.getElementById('topBalance').textContent=fmt(balance);
+document.getElementById('balance').textContent=fmt(balance);
+document.getElementById('accountBalanceLabel').textContent='VIRTUAL ACCOUNT BALANCE';
+notify('Demo Account selected');
+}else{
+document.getElementById('topBalance').textContent='$0.00';
+document.getElementById('balance').textContent='$0.00';
+document.getElementById('accountBalanceLabel').textContent='LIVE ACCOUNT PREVIEW';
+notify('Live Account is display only');
+}
+}
+
 function notify(s){
 const t=document.getElementById('toast');
 t.textContent=s;
@@ -289,11 +392,18 @@ window.toastTimer=setTimeout(()=>t.style.display='none',2200);
 }
 
 function updateBalance(){
-document.getElementById('balance').textContent=fmt(balance);
-document.getElementById('topBalance').textContent=fmt(balance);
+document.getElementById('balance').textContent=
+currentAccount==='DEMO'?fmt(balance):'$0.00';
+document.getElementById('topBalance').textContent=
+currentAccount==='DEMO'?fmt(balance):'$0.00';
+document.getElementById('demoMenuBalance').textContent=fmt(balance);
 }
 
 function changeAmount(n){
+if(currentAccount!=='DEMO'){
+notify('Select Demo Account to practice');
+return;
+}
 const el=document.getElementById('amount');
 el.value=Math.max(1,Math.min(10000,(Number(el.value)||1)+n));
 updateReturn();
@@ -401,14 +511,19 @@ ctx.setLineDash([]);
 }
 
 function openTrade(type){
+if(currentAccount!=='DEMO'){
+notify('Live Account disabled. Select Demo Account.');
+return;
+}
+
 const n=Number(document.getElementById('amount').value);
 
 if(!Number.isFinite(n)||n<1||n>10000){
-notify('ভার্চুয়াল পরিমাণ $1 থেকে $10,000 দিন');
+notify('Enter a virtual amount from $1 to $10,000');
 return;
 }
 if(n>balance){
-notify('ভার্চুয়াল ব্যালেন্স যথেষ্ট নয়');
+notify('Not enough virtual balance');
 return;
 }
 
@@ -418,9 +533,7 @@ balance-=n;
 const id=Date.now()+Math.random();
 const time=new Date().toLocaleTimeString();
 
-const t={
-id,pair:selected,type,amount:n,entry,time
-};
+const t={id,pair:selected,type,amount:n,entry,time};
 
 positions.unshift(t);
 history.unshift({
@@ -430,7 +543,7 @@ status:'OPEN',time,pnl:null
 
 updateBalance();
 render();
-notify(type+' ডেমো পজিশন খোলা হয়েছে');
+notify(type+' demo position opened');
 }
 
 function render(){
@@ -448,10 +561,14 @@ ${h.pnl===null?'':`<div>${h.pnl>=0?'+':''}${fmt(h.pnl)}</div>`}
 ${h.status==='OPEN'?`<div style="margin-top:5px"><button class="close" onclick="closeTrade(${h.id})">Close demo</button></div>`:''}
 </div>
 </div>`).join(''):
-'<div class="empty">এখনো কোনো ট্রেড নেই</div>';
+'<div class="empty">No trades yet</div>';
 }
 
 function closeTrade(id){
+if(currentAccount!=='DEMO'){
+notify('Select Demo Account first');
+return;
+}
 let i=positions.findIndex(p=>p.id===id);
 if(i<0)return;
 
@@ -470,17 +587,21 @@ h.pnl=pnl;
 
 updateBalance();
 render();
-notify('ডেমো ফলাফল: '+(pnl>=0?'+':'')+fmt(pnl));
+notify('Demo result: '+(pnl>=0?'+':'')+fmt(pnl));
 }
 
 function resetDemo(){
-if(!confirm('ডেমো অ্যাকাউন্ট রিসেট করবেন?'))return;
+if(currentAccount!=='DEMO'){
+notify('Select Demo Account first');
+return;
+}
+if(!confirm('Reset demo account?'))return;
 balance=startBalance;
 positions=[];
 history=[];
 updateBalance();
 render();
-notify('ডেমো অ্যাকাউন্ট রিসেট হয়েছে');
+notify('Demo account reset');
 }
 
 function nav(page){
@@ -496,10 +617,10 @@ markets.classList.add('hidden');
 historyView.classList.remove('hidden');
 render();
 }else if(page==='Profile'){
-notify('এটি ডেমো প্রোফাইল');
+notify('Demo profile');
 return;
 }else if(page==='Help'){
-notify('এটি ভার্চুয়াল অনুশীলনের প্ল্যাটফর্ম');
+notify('Virtual practice platform');
 return;
 }
 
