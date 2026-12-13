@@ -168,6 +168,7 @@ let selected='EUR/USD';
 let positions=[];
 let history=[];
 let currentAccount='DEMO';
+let nextCandleId=1;
 
 const initial={
 'EUR/USD':1.08452,'AUD/JPY':104.201,'GBP/USD':1.26520,
@@ -247,7 +248,7 @@ let o=v;
 let c=o+(Math.random()-.48)*base*.0008;
 let h=Math.max(o,c)+Math.random()*base*.00035;
 let l=Math.min(o,c)-Math.random()*base*.00035;
-a.push({o,c,h,l});
+a.push({id:nextCandleId++,o,c,h,l});
 v=c;
 }
 return a;
@@ -266,7 +267,7 @@ const canvas=document.getElementById('chart');
 const box=canvas.getBoundingClientRect();
 const d=window.devicePixelRatio||1;
 const w=box.width,h=box.height;
-if(!w||!h)return;
+if(!w||!h||!candles.length)return;
 canvas.width=w*d;canvas.height=h*d;
 const ctx=canvas.getContext('2d');
 ctx.scale(d,d);
@@ -280,6 +281,13 @@ ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(w,gy);ctx.stroke();
 
 let min=Math.min(...candles.map(c=>c.l));
 let max=Math.max(...candles.map(c=>c.h));
+
+// ট্রেডের এন্ট্রি প্রাইসও চার্টের স্কেলের মধ্যে রাখা
+positions.filter(p=>p.pair===selected).forEach(p=>{
+min=Math.min(min,p.entry);
+max=Math.max(max,p.entry);
+});
+
 let range=max-min||.001;
 const y=v=>h-15-(v-min)/range*(h-30);
 const step=w/candles.length;
@@ -297,18 +305,51 @@ ctx.fillStyle=col;
 let top=y(Math.max(c.o,c.c));
 let bottom=y(Math.min(c.o,c.c));
 ctx.fillRect(x-cw/2,top,cw,Math.max(3,bottom-top));
+});
 
-// ক্যান্ডেলের মাঝখানে ছোট তীর
+// শুধু খোলা ট্রেডের নিজস্ব ক্যান্ডেলে স্থির এন্ট্রি তীর
+positions.filter(p=>p.pair===selected).forEach(p=>{
+const index=candles.findIndex(c=>c.id===p.candleId);
+if(index<0)return;
+
+const x=index*step+step/2;
+const markerY=y(p.entry);
+const isBuy=p.type==='BUY';
+const color=isBuy?'#008cff':'#ff1744';
+const arrow=isBuy?'▲':'▼';
+const label=isBuy?'BUY':'SELL';
+
 ctx.save();
-ctx.font='bold 8px Arial';
+ctx.shadowColor=color;
+ctx.shadowBlur=13;
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.arc(x,markerY,11,0,Math.PI*2);
+ctx.fill();
+ctx.shadowBlur=0;
+ctx.fillStyle='#ffffff';
+ctx.font='bold 13px Arial';
 ctx.textAlign='center';
 ctx.textBaseline='middle';
-ctx.fillStyle=up?'#398cff':'#ff554b';
-ctx.fillText(up?'↑':'↓',x,(top+Math.max(top+3,bottom))/2);
+ctx.fillText(arrow,x,markerY+(isBuy?1:-1));
+ctx.restore();
+
+ctx.save();
+ctx.font='bold 9px Arial';
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+const labelY=markerY+(isBuy?20:-20);
+const labelWidth=label.length*7+10;
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.roundRect(x-labelWidth/2,labelY-7,labelWidth,14,4);
+ctx.fill();
+ctx.fillStyle='#ffffff';
+ctx.fillText(label,x,labelY);
 ctx.restore();
 });
 
-// চার্টের মাঝখানে ৬০ থেকে ১ কাউন্টডাউন
+// ক্যান্ডেলের ৬০ সেকেন্ড কাউন্টডাউন
 const elapsed=Math.max(0,Date.now()-candleStartedAt);
 const remaining=Math.max(1,60-Math.floor(elapsed/1000));
 const timerText=String(remaining).padStart(2,'0');
@@ -339,13 +380,18 @@ if(currentAccount!=='DEMO'){notify('Live Account disabled. Select Demo Account.'
 const n=Number(document.getElementById('amount').value);
 if(!Number.isFinite(n)||n<1||n>10000){notify('Enter a virtual amount from $1 to $10,000');return;}
 if(n>balance){notify('Not enough virtual balance');return;}
-const entry=candles[candles.length-1].c;
+const candle=candles[candles.length-1];
+const entry=candle.c;
 balance-=n;
 const id=Date.now()+Math.random();
 const time=new Date().toLocaleTimeString();
-positions.unshift({id,pair:selected,type,amount:n,entry,time});
+positions.unshift({
+id,pair:selected,type,amount:n,entry,time,
+candleId:candle.id
+});
 history.unshift({id,pair:selected,type,amount:n,status:'OPEN',time,pnl:null});
-updateBalance();render();notify(type+' demo position opened');
+updateBalance();render();draw();
+notify(type+' demo position opened');
 }
 
 function render(){
@@ -370,7 +416,7 @@ let pnl=p.amount*move*(p.type==='BUY'?1:-1);
 balance+=p.amount+pnl;
 let h=history.find(x=>x.id===id);
 if(h){h.status='CLOSED';h.pnl=pnl;}
-updateBalance();render();
+updateBalance();render();draw();
 notify('Demo result: '+(pnl>=0?'+':'')+fmt(pnl));
 }
 
@@ -378,7 +424,7 @@ function resetDemo(){
 if(currentAccount!=='DEMO'){notify('Select Demo Account first');return;}
 if(!confirm('Reset demo account?'))return;
 balance=startBalance;positions=[];history=[];
-updateBalance();render();notify('Demo account reset');
+updateBalance();render();draw();notify('Demo account reset');
 }
 
 function nav(page){
@@ -407,7 +453,7 @@ last.l=Math.min(last.l,close);
 // ৬০ সেকেন্ড শেষ হলে নতুন ক্যান্ডেল
 if(Date.now()-candleStartedAt>=candleDuration){
 let open=last.c;
-candles.push({o:open,c:open,h:open,l:open});
+candles.push({id:nextCandleId++,o:open,c:open,h:open,l:open});
 if(candles.length>18)candles.shift();
 candleStartedAt=Date.now();
 }
