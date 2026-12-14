@@ -911,7 +911,45 @@ onAuthStateChanged(auth,u=>{
 
   const photo = document.getElementById("profilePhoto");
   photo.src = user.photoURL || saved.photo || "";
-                                       }
+                                       } 
+  async function loadLiveWallet() {
+  const balanceEl = document.getElementById("profileBalance");
+  const updatedEl = document.getElementById("walletUpdated");
+
+  if (!user) return;
+
+  balanceEl.textContent = "Loading...";
+
+  try {
+    const token = await user.getIdToken();
+
+    const response = await fetch(
+      "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bdtf-wallet",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token,
+          "apikey": "sb_publishable_ISI7FR-90M69mCiWfAy89Q_HOcxxeyA"
+        },
+        body: JSON.stringify({ action: "get" })
+      }
+    );
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Wallet error");
+
+    balanceEl.textContent = "$" + Number(data.balance).toFixed(2);
+    updatedEl.textContent = data.updatedAt
+      ? new Date(data.updatedAt).toLocaleString()
+      : "Not available";
+
+  } catch (error) {
+    balanceEl.textContent = "Unavailable";
+    updatedEl.textContent = "Please refresh";
+    console.error(error);
+  }
+  }
 window.bdTradingUser = ()=>user;
 window.bdTradingLogout = async()=>{
  await signOut(auth);
