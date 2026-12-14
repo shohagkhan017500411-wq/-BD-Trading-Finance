@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bKash Payment - BD Trading Finance</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:#080d19;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.card{
+  width:100%;
+  max-width:390px;
+  background:#111b2d;
+  border:1px solid #293750;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 12px 35px #0006;
+}
+.header{
+  background:#e2136e;
+  padding:24px;
+  text-align:center;
+}
+.header h2{margin:0;font-size:25px}
+.header p{margin:7px 0 0;font-size:13px}
+.content{padding:22px}
+.amount{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+.amount span{color:#aebbd0}
+.amount strong{font-size:23px;color:#ff6ba7}
+.label{display:block;color:#c5cee0;margin:18px 0 9px}
+.number{
+  display:flex;
+  gap:8px;
+}
+.number input{
+  flex:1;min-width:0;
+  background:#081222;color:white;
+  border:1px solid #34435c;
+  border-radius:9px;padding:13px;
+  font-size:17px;
+}
+button{
+  border:0;border-radius:9px;
+  padding:13px 16px;
+  font-weight:bold;cursor:pointer;
+}
+.copy{background:#e2136e;color:white}
+input[type="text"]{
+  width:100%;
+  background:#081222;color:white;
+  border:1px solid #34435c;
+  border-radius:9px;padding:14px;
+  font-size:15px;outline:none;
+}
+.confirm{
+  width:100%;margin-top:23px;
+  background:#e2136e;color:white;
+  font-size:16px;
+}
+.note{
+  color:#aebbd0;font-size:12px;
+  line-height:1.6;margin-top:17px;
+}
+.back{
+  display:block;text-align:center;
+  color:#c5cee0;text-decoration:none;
+  margin-top:18px;font-size:14px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>bKash Payment</h2>
+    <p>Send Money to the number below</p>
+  </div>
+
+  <div class="content">
+    <div class="amount">
+      <span>Payment Amount</span>
+      <strong id="amount">৳ 0.00</strong>
+    </div>
+
+    <label class="label">bKash Personal Number</label>
+    <div class="number">
+      <input id="paymentNumber" value="01793798125" readonly>
+      <button class="copy" onclick="copyNumber()">Copy</button>
+    </div>
+
+    <label class="label">Transaction ID (TrxID)</label>
+    <input type="text" id="trxid" placeholder="Enter your Transaction ID">
+
+    <button class="confirm" onclick="confirmPayment()">CONFIRM PAYMENT</button>
+
+    <p class="note">
+      1. Open your bKash app.<br>
+      2. Select Send Money.<br>
+      3. Send the exact amount to the number above.<br>
+      4. Enter your Transaction ID and confirm.
+      <br><br>
+      Payment will require manual verification. Submitting this form does not automatically add money to your wallet.
+    </p>
+
+    <a class="back" href="index.html">← Back to Home</a>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const amount = params.get("amount");
+if(amount && !isNaN(Number(amount))){
+  document.getElementById("amount").textContent =
+    "৳ " + Number(amount).toFixed(2);
+}
+
+function copyNumber(){
+  const number = document.getElementById("paymentNumber").value;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(number)
+      .then(()=>alert("Number copied!"))
+      .catch(()=>alert("Copy failed. Please copy manually."));
+  }else{
+    document.getElementById("paymentNumber").select();
+    alert("Please copy the selected number.");
+  }
+}
+
+function confirmPayment(){
+  const trx = document.getElementById("trxid").value.trim();
+  if(!trx){
+    alert("Please enter your Transaction ID.");
+    return;
+  }
+  alert("Transaction ID submitted: " + trx +
+    "\nPlease contact admin for manual payment verification.");
+}
+</script>
+</body>
+</html>
