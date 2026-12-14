@@ -720,6 +720,176 @@ updateReturn();
 render();
 draw();
 setInterval(tick,250);
+</script> 
+  <!-- BD TRADING GOOGLE AUTH -->
+<style>
+#bd-auth-screen {
+  position:fixed; inset:0; z-index:99999;
+  background:radial-gradient(circle,#26364a,#090d18);
+  display:flex; align-items:center; justify-content:center;
+  padding:20px; color:white; font-family:Arial;
+}
+#bd-auth-card {
+  width:100%; max-width:390px; padding:28px 22px;
+  background:#202a3c; border:1px solid #536078;
+  border-radius:18px; text-align:center;
+}
+#bd-auth-logo {
+  width:72px; height:72px; margin:0 auto 18px;
+  display:grid; place-items:center; border-radius:20px;
+  background:linear-gradient(135deg,#d9b45b,#8d6420);
+  color:#101522; font-size:27px; font-weight:bold;
+}
+#bd-auth-card h2 {font-size:21px}
+#bd-auth-card p {color:#aeb7c5;line-height:1.6;font-size:13px}
+#bd-auth-card button {
+  width:100%;height:49px;border:0;border-radius:8px;
+  background:white;color:#202638;font-weight:bold;margin-top:12px;
+}
+#bd-auth-card input {
+  width:100%;height:46px;margin-top:12px;padding:0 12px;
+  border:1px solid #596174;border-radius:8px;
+  background:#151d2b;color:white;
+}
+#bd-auth-error {color:#ff8e86;font-size:12px;margin-top:12px}
+#bd-auth-progress {height:5px;background:#3b4659;margin-top:25px;border-radius:8px;overflow:hidden}
+#bd-auth-progress span {display:block;height:100%;background:#d9b45b;animation:bdload 3s linear}
+@keyframes bdload {to{width:100%}}
+</style>
+
+<div id="bd-auth-screen">
+ <div id="bd-auth-card">
+  <div id="bd-auth-logo">BD</div>
+  <h2>WELCOME TO BD TRADING</h2>
+  <p id="bd-auth-message">BD TRADING FINANCE</p>
+  <div id="bd-auth-progress"><span></span></div>
+ </div>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth, GoogleAuthProvider, signInWithPopup,
+ onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+ projectId:"bd-top-up-7cc7b",
+ storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+ messagingSenderId:"106650467176",
+ appId:"1:106650467176:web:204865206e7a9e3ad2b4dd",
+ measurementId:"G-H6S8HE3CNV"
+};
+
+const auth = getAuth(initializeApp(firebaseConfig));
+const provider = new GoogleAuthProvider();
+const screen = document.getElementById("bd-auth-screen");
+const message = document.getElementById("bd-auth-message");
+let user = null;
+let ready = false;
+let splashDone = false;
+
+function showLogin() {
+ document.getElementById("bd-auth-progress").style.display="none";
+ message.textContent="Sign in with Google to continue.";
+ const old=document.getElementById("bd-google-login");
+ if(old)return;
+ const btn=document.createElement("button");
+ btn.id="bd-google-login";
+ btn.textContent="Continue with Google";
+ const error=document.createElement("div");
+ error.id="bd-auth-error";
+ document.getElementById("bd-auth-card").append(btn,error);
+
+ btn.onclick=async()=>{
+  btn.disabled=true;
+  btn.textContent="Signing in...";
+  try {
+   await signInWithPopup(auth,provider);
+  } catch(e) {
+   error.textContent="Login error: "+e.code;
+   btn.disabled=false;
+   btn.textContent="Continue with Google";
+  }
+ };
+}
+
+function showSetup() {
+ document.getElementById("bd-auth-progress").style.display="none";
+ message.textContent="Confirm your profile information.";
+ const old=document.getElementById("bd-google-login");
+ if(old)old.remove();
+
+ const card=document.getElementById("bd-auth-card");
+ const photo=document.createElement("img");
+ photo.src=user.photoURL||"";
+ photo.style="width:75px;height:75px;border-radius:50%;object-fit:cover";
+ card.append(photo);
+
+ const name=document.createElement("input");
+ name.id="bd-profile-name";
+ name.placeholder="Your name";
+ name.value=user.displayName||"";
+ card.append(name);
+
+ const btn=document.createElement("button");
+ btn.textContent="SAVE PROFILE & CONTINUE";
+ card.append(btn);
+
+ btn.onclick=()=>{
+  const value=name.value.trim();
+  if(value.length<2) {
+   document.getElementById("bd-auth-error").textContent="Enter your name.";
+   return;
+  }
+  localStorage.setItem("bdTradingProfile_"+user.uid,
+   JSON.stringify({name:value,photo:user.photoURL||""}));
+  location.reload();
+ };
+}
+
+function checkAuth() {
+ if(!ready||!splashDone)return;
+
+ if(!user) {
+  showLogin();
+  return;
+ }
+
+ const saved=localStorage.getItem("bdTradingProfile_"+user.uid);
+ if(!saved) {
+  showSetup();
+  return;
+ }
+
+ screen.style.display="none";
+ document.body.style.visibility="visible";
+}
+
+document.body.style.visibility="hidden";
+
+setTimeout(()=>{
+ splashDone=true;
+ checkAuth();
+},3000);
+
+onAuthStateChanged(auth,u=>{
+ user=u;
+ ready=true;
+ checkAuth();
+});
+
+// Profile data available for the existing profile page.
+window.bdTradingUser = ()=>user;
+window.bdTradingLogout = async()=>{
+ await signOut(auth);
+ location.reload();
+};
 </script>
+<!-- END BD TRADING GOOGLE AUTH -->
 </body>
 </html>
