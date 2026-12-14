@@ -945,6 +945,7 @@ document.getElementById("profileUid").textContent =
     ? data.publicUid
     : "Unavailable";
     balanceEl.textContent = "$" + Number(data.balance).toFixed(2);
+    window.updateLiveWalletDisplay(data.balance);
     updatedEl.textContent = data.updatedAt
       ? new Date(data.updatedAt).toLocaleString()
       : "Not available";
