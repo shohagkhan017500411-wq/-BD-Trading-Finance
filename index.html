@@ -888,6 +888,22 @@ onAuthStateChanged(auth,u=>{
 });
 
 // Profile data available for the existing profile page.
+  function updateGoogleProfile() {
+  if (!user) return;
+
+  const saved = JSON.parse(
+    localStorage.getItem("bdTradingProfile_" + user.uid) || "{}"
+  );
+
+  document.getElementById("profileName").textContent =
+    saved.name || user.displayName || "User";
+
+  document.getElementById("profileEmail").textContent =
+    user.email || "Not connected";
+
+  const photo = document.getElementById("profilePhoto");
+  photo.src = user.photoURL || saved.photo || "";
+                                       }
 window.bdTradingUser = ()=>user;
 window.bdTradingLogout = async()=>{
  await signOut(auth);
