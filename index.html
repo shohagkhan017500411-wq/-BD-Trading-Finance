@@ -896,7 +896,8 @@ onAuthStateChanged(auth,u=>{
 });
 
 // Profile data available for the existing profile page.
-  function updateGoogleProfile() {
+  function updateGoogleProfile() { 
+    loadLiveWallet();
   if (!user) return;
 
   const saved = JSON.parse(
