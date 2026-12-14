@@ -355,10 +355,15 @@ window.toastTimer=setTimeout(()=>t.style.display='none',2200);
 }
 
 function updateBalance(){
-document.getElementById('topBalance').textContent=currentAccount==='DEMO'?fmt(balance):'$0.00';
-document.getElementById('demoMenuBalance').textContent=fmt(balance);
-}
+  document.getElementById('topBalance').textContent =
+    currentAccount === 'DEMO' ? fmt(balance) : '$0.00';
 
+  document.getElementById('demoMenuBalance').textContent = fmt(balance);
+
+  if (currentAccount === 'LIVE') {
+    window.refreshLiveWalletDisplay();
+  }
+  }
 function changeAmount(n){
 if(currentAccount!=='DEMO'){
 notify('Select Demo Account to practice');
