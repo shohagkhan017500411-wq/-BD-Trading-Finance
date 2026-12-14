@@ -938,7 +938,10 @@ onAuthStateChanged(auth,u=>{
 
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Wallet error");
-
+document.getElementById("profileUid").textContent =
+  /^[0-9]{7}$/.test(String(data.publicUid || ""))
+    ? data.publicUid
+    : "Unavailable";
     balanceEl.textContent = "$" + Number(data.balance).toFixed(2);
     updatedEl.textContent = data.updatedAt
       ? new Date(data.updatedAt).toLocaleString()
