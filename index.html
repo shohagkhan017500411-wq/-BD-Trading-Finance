@@ -355,7 +355,6 @@ window.toastTimer=setTimeout(()=>t.style.display='none',2200);
 function updateBalance(){
 document.getElementById('topBalance').textContent=currentAccount==='DEMO'?fmt(balance):'$0.00';
 document.getElementById('demoMenuBalance').textContent=fmt(balance);
-document.getElementById('profileBalance').textContent=fmt(balance);
 }
 
 function changeAmount(n){
