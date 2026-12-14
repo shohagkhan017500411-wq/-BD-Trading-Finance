@@ -636,9 +636,23 @@ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function choosePayment(method){
-notify(method+' selected. Demo payment is not enabled.');
-}
+  const amountBDT = Math.round(pendingDeposit * 125);
 
+  const pages = {
+    bKash: 'bkash.html',
+    Nagad: 'nagad.html',
+    Rocket: 'rocket.html'
+  };
+
+  const page = pages[method];
+  if(!page){
+    notify('Invalid payment method');
+    return;
+  }
+
+  window.location.href =
+    page + '?amount=' + amountBDT;
+}
 function confirmWithdrawAmount(){
 const amount=Number(document.getElementById('withdrawAmount').value);
 if(!Number.isFinite(amount)||amount<8){
